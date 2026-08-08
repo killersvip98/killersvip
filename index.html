@@ -32,10 +32,12 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/animate.index.css">
+  <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/vip.css">
 </head>
 
 <body>
+  <canvas id="hero-canvas"></canvas>
 
   <!-- ═══════════ HEADER ═══════════ -->
   <header id="site-header">
@@ -58,7 +60,6 @@
 
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero">
-    <canvas id="hero-canvas"></canvas>
     <div class="hero-content">
       <div class="hero-badge"><i class="fas fa-fire"></i> Sri Lanka's #1 Trading Signals</div>
       <h1 class="hero-title">
@@ -90,7 +91,9 @@
       </div>
       <div class="hero-btns">
         <a href="plans.html" class="btn btn-primary" id="hero-plans-btn"><i class="fas fa-crown"></i> View Plans</a>
-        <a href="support-contact.html" class="btn btn-ghost" id="hero-contact-btn"><i class="fas fa-headset"></i> Contact Us</a>
+        <a href="support-contact.html" class="btn btn-ghost" id="hero-contact-btn" onclick="rippleEffect(event, this)">
+          <i class="fas fa-headset"></i> Contact Us
+        </a>
       </div>
       
      
@@ -100,27 +103,141 @@
   <!-- ═══════════ SERVICES ═══════════ -->
   
 
-  <!-- ═══════════ WHY US ═══════════ -->
-  <section class="why-section">
-   
-        <div class="why-stat-grid">
-          <div class="wstat"><i class="fas fa-signal"></i><b>100+</b><span>Signals/Month</span></div>
-          <div class="wstat"><i class="fas fa-users"></i><b>6000+</b><span>VIP Members</span></div>
-          <div class="wstat"><i class="fas fa-trophy"></i><b>6+</b><span>Years Active</span></div>
-          <div class="wstat"><i class="fas fa-star"></i><b>5 ★</b><span>Top Rated</span></div>
+  <!-- ═══════════ PLANS ═══════════ -->
+  <section class="plans-section" style="padding-bottom: 80px;">
+    <div class="section-wrap">
+      <div class="sec-heading">
+        <span class="sec-pill"><i class="fas fa-crown"></i> Select Your Plan</span>
+        <h2>Choose Your <em>VIP Plan</em></h2>
+        <p>Join the winning team today with our exclusive lifetime access plans.</p>
+      </div>
+      <div class="plans-grid idx-plans-grid">
+        <!-- CRYPTO -->
+        <div class="idx-pc">
+          <div class="idx-pc-bg" style="background: rgba(255, 255, 255, 0.04);"></div>
+          <div class="idx-pc-content">
+            <span class="pc-badge">CRYPTO</span>
+            <div class="idx-pc-icon"><i class="fab fa-bitcoin"></i></div>
+            <h2>Crypto VIP</h2>
+            <p class="pc-tag">Daily BTC &amp; ETH signals with elite accuracy</p>
+            <div class="pc-price">
+              <span class="amt">40</span><span class="cur"> USDT</span>
+              <span class="per">/ Lifetime</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:auto;">Buy Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- FOREX -->
+        <div class="idx-pc">
+          <div class="idx-pc-bg" style="background: rgba(255, 255, 255, 0.04);"></div>
+          <div class="idx-pc-content">
+            <span class="pc-badge">FOREX</span>
+            <div class="idx-pc-icon"><i class="fas fa-chart-line"></i></div>
+            <h2>Forex VIP</h2>
+            <p class="pc-tag">GOLD &amp; BTC forex signals with full analysis</p>
+            <div class="pc-price">
+              <span class="amt">40</span><span class="cur"> USDT</span>
+              <span class="per">/ Lifetime</span>
+            </div>
+            <a href="forex-contact.html" class="btn btn-primary" style="margin-top:auto;">Buy Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- ADVANCE COURSE -->
+        <div class="idx-pc idx-pc-course">
+          <div class="idx-pc-bg" style="background: url('assets/course.jpeg') center/cover no-repeat;"></div>
+          <div class="idx-pc-overlay" style="background: linear-gradient(180deg, rgba(6,6,9,0.55) 0%, rgba(6,6,9,0.88) 55%, rgba(6,6,9,0.97) 100%);"></div>
+          <div class="idx-pc-content">
+            <span class="pc-badge" style="color:#26A17B;background:rgba(38,161,123,0.15);border-color:rgba(38,161,123,0.4);">COURSE</span>
+            <div class="idx-pc-icon" style="background:rgba(38,161,123,0.15);color:#26A17B;border-color:rgba(38,161,123,0.4);"><i class="fas fa-graduation-cap"></i></div>
+            <h2>Crypto Advance Course</h2>
+            <p class="pc-tag">Master the art of trading with our exclusive advanced course. <strong style="color:#26A17B;">Includes Lifetime VIP Access Free!</strong></p>
+            <div class="pc-price">
+              <span class="amt" style="color:#26A17B;">68</span><span class="cur"> USDT</span>
+              <span class="per">/ Lifetime</span>
+            </div>
+            <a href="advance-course-contact.html" class="btn btn-green" style="margin-top:auto;">Enroll Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- ALL-IN-ONE -->
+        <div class="idx-pc idx-pc-star">
+          <div class="idx-pc-bg" style="background: linear-gradient(155deg, rgba(247, 147, 26, 0.1), rgba(255, 255, 255, 0.04));"></div>
+          <div class="idx-pc-content">
+            <div class="idx-ribbon"><i class="fas fa-fire"></i> Best Deal</div>
+            <span class="pc-badge">ALL-IN-ONE</span>
+            <div class="idx-pc-icon"><i class="fas fa-infinity"></i></div>
+            <h2>All-in-One VIP</h2>
+            <p class="pc-tag">The ultimate bundle — Crypto + Forex everything included</p>
+            <div class="pc-price">
+              <span class="amt">60</span><span class="cur"> USDT</span>
+              <span class="per">/ Lifetime</span>
+            </div>
+            <a href="all-contact.html" class="btn btn-primary pulse" style="margin-top:auto;">Buy Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- BUY USDT -->
+        <style>
+          .idx-pc-usdt {
+            border-color: rgba(38, 161, 123, 0.3) !important;
+          }
+          .idx-pc-usdt .idx-pc-bg {
+            background: rgba(38, 161, 123, 0.04) !important;
+          }
+          .idx-pc-usdt:hover {
+            border-color: rgba(38, 161, 123, 0.6) !important;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4), 0 0 34px rgba(38, 161, 123, 0.2) !important;
+          }
+          .idx-pc-usdt .idx-pc-icon-usdt {
+            background: rgba(38, 161, 123, 0.12) !important;
+            border-color: rgba(38, 161, 123, 0.3) !important;
+          }
+          .idx-pc-usdt:hover .idx-pc-icon-usdt {
+            box-shadow: 0 0 22px rgba(38, 161, 123, 0.4) !important;
+          }
+        </style>
+        <div class="idx-pc idx-pc-usdt">
+          <div class="idx-pc-bg"></div>
+          <div class="idx-pc-content">
+            <span class="pc-badge" style="color: #26A17B; background: rgba(38, 161, 123, 0.12); border-color: rgba(38, 161, 123, 0.3);">USDT</span>
+            <div class="idx-pc-icon idx-pc-icon-usdt">
+              <svg viewBox="0 0 2000 2000" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#26A17B" d="M1000 0c552.285 0 1000 447.715 1000 1000s-447.715 1000-1000 1000S0 1552.285 0 1000 447.715 0 1000 0z"/>
+                <path fill="#FFF" d="M1092.143 723.214H1450V525H550v198.214h357.857v223.929c-196.429 8.214-361.071 39.286-361.071 76.785 0 38.572 172.5 70.358 375 77.858v373.214h170.357v-373.214c202.5-7.5 375-39.286 375-77.858 0-37.5-164.643-68.571-361.071-76.785V723.214zm-92.143 189.643c-157.143 0-291.429-21.786-291.429-48.928 0-27.143 134.286-48.929 291.429-48.929 157.143 0 291.429 21.786 291.429 48.929 0 27.142-134.286 48.928-291.429 48.928z"/>
+              </svg>
+            </div>
+            <h2>USDT Buy & Sell</h2>
+            <p class="pc-tag">Need USDT to purchase a plan or want to sell your profits? Trade quickly and securely with us.</p>
+            <div class="pc-price">
+               <span class="cur" style="color: #26A17B;">Fast &amp; Secure</span>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top:auto;">
+              <a href="buy-usdt-contact.html" class="btn btn-green" style="flex: 1; justify-content: center; padding: 12px 5px; font-size: 0.9rem;">Buy <i class="fas fa-arrow-down"></i></a>
+              <a href="sell-usdt-contact.html" class="btn" style="flex: 1; justify-content: center; padding: 12px 5px; font-size: 0.9rem; background: #e53935; border: 1px solid #e53935; color: #ffffff;">Sell <i class="fas fa-arrow-up"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FREE PLAN -->
+        <div class="idx-pc">
+          <div class="idx-pc-bg" style="background: rgba(255, 255, 255, 0.04);"></div>
+          <div class="idx-pc-content">
+            <span class="pc-badge" style="color:#22c55e;background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.35);">FREE</span>
+            <div class="idx-pc-icon" style="background:rgba(34,197,94,0.12);color:#22c55e;border-color:rgba(34,197,94,0.3);"><i class="fas fa-gift"></i></div>
+            <h2>Free Signal Access</h2>
+            <p class="pc-tag">Join our FREE trading signal groups — zero cost, zero risk!</p>
+            <div class="pc-price">
+              <span class="amt" style="color:#22c55e;font-size:1.8rem;">Free</span>
+              <span class="per">/ Forever</span>
+            </div>
+            <a href="plan-free.html" class="btn btn-green" style="margin-top:auto;">Join Free <i class="fas fa-arrow-right"></i></a>
+          </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- VIP MEMBER LOGIN CARD -->
-      <div class="vip-login-card">
-        <h3><i class="fas fa-gem"></i> VIP Member</h3>
-        <p>Exclusive access for our VIP members. Click below to login with your VIP CODE.</p>
-        <button id="vip-member-login-btn" class="btn-vip">
-          <i class="fas fa-sign-in-alt"></i> LOGIN
-        </button>
-      </div>
 
   <!-- ═══════════ FOOTER ═══════════ -->
   <footer class="site-footer">
@@ -129,11 +246,10 @@
         <span class="brand-txt">KILLERS <em>VIP</em></span>
         <p>Sri Lanka's #1 Crypto &amp; Forex trading signals platform. Trade smart. Profit big.</p>
         <div class="ft-socials">
-          <a href="#" class="ft-soc" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           <a href="https://www.facebook.com/share/172CGtJvBn/?mibextid=wwXlfr" class="ft-soc" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
           <a href="https://www.tiktok.com/@dila_vip14?_r=1&_t=ZS-94NkXUPGFsq" class="ft-soc" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-          <a href="#" class="ft-soc" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-          <a href="#" class="ft-soc" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://t.me/Dila_vip1" class="ft-soc" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+          <a href="https://wa.me/94786874762" class="ft-soc" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
       <div class="ft-col">
@@ -171,6 +287,20 @@
   <script src="js/vip-config.js"></script>
   <script src="js/vip-login.js"></script>
   <script src="js/killers.js"></script>
+  <script>
+    function rippleEffect(e, el) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple-wave');
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top  = (e.clientY - rect.top  - size / 2) + 'px';
+      el.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    }
+  </script>
+  <script src="js/protect.js"></script>
 </body>
 
 </html>
