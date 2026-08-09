@@ -13,7 +13,7 @@ function joinVipTelegram() {
 }
 
 function sendReceiptWhatsApp() {
-  window.location.href = "https://wa.me/729190799";
+  window.location.href = "https://wa.me/94786874762";
 }
 
 function sendReceiptTelegram() {
