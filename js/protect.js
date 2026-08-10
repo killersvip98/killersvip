@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════
    KILLERS VIP — Source Code Protection
+   Safe version — No false triggers on mobile/Safari
    ═══════════════════════════════════════ */
 
 (function () {
@@ -41,7 +42,7 @@
     if (e.ctrlKey && (e.key === 'A' || e.key === 'a')) {
       e.preventDefault(); return false;
     }
-    // Ctrl+P — Print (source visible)
+    // Ctrl+P — Print
     if (e.ctrlKey && (e.key === 'P' || e.key === 'p')) {
       e.preventDefault(); return false;
     }
@@ -49,56 +50,45 @@
     if (e.ctrlKey && e.shiftKey && (e.key === 'K' || e.key === 'k')) {
       e.preventDefault(); return false;
     }
-    // F5 / Ctrl+R — Disable source refresh tricks (optional)
-    // Uncomment below if needed:
-    // if (e.key === 'F5' || (e.ctrlKey && (e.key === 'R' || e.key === 'r'))) {
-    //   e.preventDefault(); return false;
-    // }
   });
 
-  /* 3. Block Text Selection */
-  document.addEventListener('selectstart', function (e) {
-    e.preventDefault(); return false;
-  });
+  /* 3. Block Text Selection (Desktop only — skip mobile/touch) */
+  if (!('ontouchstart' in window)) {
+    document.addEventListener('selectstart', function (e) {
+      // Allow selection inside input/textarea
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      e.preventDefault(); return false;
+    });
+  }
 
   /* 4. Block Drag (prevents image/text drag-copy) */
   document.addEventListener('dragstart', function (e) {
     e.preventDefault(); return false;
   });
 
-  /* 5. DevTools Window Size Detection (detects when DevTools is open) */
-  var devtoolsOpen = false;
-  var threshold = 160;
-  setInterval(function () {
-    var widthDiff  = window.outerWidth  - window.innerWidth  > threshold;
-    var heightDiff = window.outerHeight - window.innerHeight > threshold;
-    if (widthDiff || heightDiff) {
-      if (!devtoolsOpen) {
-        devtoolsOpen = true;
-        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#060609;color:#f7931a;font-family:Outfit,sans-serif;font-size:1.5rem;text-align:center;flex-direction:column;gap:16px;"><i class="fas fa-shield-alt" style="font-size:3rem;"></i><strong>Access Denied</strong><p style="color:#9898b0;font-size:1rem;">Developer Tools detected. Please close DevTools to continue.</p></div>';
-      }
-    } else {
-      if (devtoolsOpen) {
-        devtoolsOpen = false;
-        location.reload();
-      }
-    }
+  /* 5. Console Warning Message */
+  setTimeout(function () {
+    console.clear();
+    console.log(
+      '%c⚠ STOP!',
+      'color:#f7931a;font-size:2rem;font-weight:bold;'
+    );
+    console.log(
+      '%c This is a protected website. Unauthorized copying is prohibited.',
+      'color:#fff;font-size:1rem;'
+    );
+    console.log(
+      '%cIf someone told you to paste something here, it is a scam!',
+      'color:#e53935;font-size:0.9rem;'
+    );
   }, 500);
 
-  /* 6. Console Warning Message */
-  console.clear();
-  var warning = [
-    '%c⚠ STOP! %c This is a protected website.',
-    'color:#f7931a;font-size:2rem;font-weight:bold;',
-    'color:#fff;font-size:1rem;'
-  ];
-  console.log.apply(console, warning);
-  console.log('%cIf someone told you to paste something here, it is a scam!', 'color:#e53935;font-size:0.9rem;');
-
-  /* 7. Disable CSS user-select via JS (backup) */
-  document.documentElement.style.webkitUserSelect = 'none';
-  document.documentElement.style.MozUserSelect    = 'none';
-  document.documentElement.style.msUserSelect     = 'none';
-  document.documentElement.style.userSelect       = 'none';
+  /* 6. Disable CSS user-select (Desktop only) */
+  if (!('ontouchstart' in window)) {
+    document.documentElement.style.webkitUserSelect = 'none';
+    document.documentElement.style.MozUserSelect    = 'none';
+    document.documentElement.style.msUserSelect     = 'none';
+    document.documentElement.style.userSelect       = 'none';
+  }
 
 })();
