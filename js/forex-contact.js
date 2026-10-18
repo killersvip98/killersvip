@@ -5,7 +5,7 @@ function copyText(text) {
 
 
 function joinVipWhatsApp() {
-  window.location.href = "https://chat.whatsapp.com/IEtjp3hJlOfFOykoE0ptAx";
+  window.location.href = "https://chat.whatsapp.com/Gxx6wPhKgAt8nCGwiEDBjp?s=cl&p=a&mlu=4&ilr=4";
 }
 
 function joinVipTelegram() {
