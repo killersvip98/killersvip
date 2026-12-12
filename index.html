@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="css/animate.index.css">
   <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/vip.css">
+  <link rel="stylesheet" href="css/community-join.css">
 </head>
 
 <body>
@@ -106,6 +107,22 @@
   <!-- ═══════════ PLANS ═══════════ -->
   <section class="plans-section" style="padding-bottom: 80px;">
     <div class="section-wrap">
+      <!-- FREE TELEGRAM COMMUNITY BANNER -->
+      <div class="community-join-banner" aria-label="Join our free Telegram community">
+        <div class="community-banner-copy">
+          <span class="community-banner-kicker"><i class="fas fa-gift" aria-hidden="true"></i> FREE COMMUNITY ACCESS</span>
+          <h2>Join Free Now</h2>
+          <p>Get connected with our free Telegram community for trading signals and updates.</p>
+        </div>
+        <a class="community-join-button" href="https://t.me/+Vuazn_wFHqpkYjFl" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+          <span>Join Free Now</span>
+          <i class="fas fa-arrow-up-right-from-square community-button-arrow" aria-hidden="true"></i>
+        </a>
+        <span class="community-banner-orb community-banner-orb-one" aria-hidden="true"></span>
+        <span class="community-banner-orb community-banner-orb-two" aria-hidden="true"></span>
+      </div>
+
       <div class="sec-heading">
         <span class="sec-pill"><i class="fas fa-crown"></i> Select Your Plan</span>
         <h2>Choose Your <em>VIP Plan</em></h2>
@@ -272,6 +289,29 @@
     </div>
   </footer>
 
+  <!-- FREE TELEGRAM COMMUNITY POPUP -->
+  <div class="community-join-modal" id="community-join-modal" hidden>
+    <div class="community-modal-card" role="dialog" aria-modal="true" aria-labelledby="community-modal-title" aria-describedby="community-modal-description">
+      <button class="community-modal-close" id="community-modal-close" type="button" aria-label="Close popup">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="community-modal-icon" aria-hidden="true">
+        <i class="fab fa-telegram-plane"></i>
+        <span class="community-icon-spark community-icon-spark-one"></span>
+        <span class="community-icon-spark community-icon-spark-two"></span>
+      </div>
+      <span class="community-modal-kicker"><span></span> YOU'RE INVITED</span>
+      <h2 id="community-modal-title">Join our <em>Free</em> Community</h2>
+      <p id="community-modal-description">Connect with the KILLERS VIP community on Telegram and get access to free trading signals and updates.</p>
+      <a class="community-modal-cta" href="https://t.me/+Vuazn_wFHqpkYjFl" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+        Join Free Now
+        <i class="fas fa-arrow-right community-cta-arrow" aria-hidden="true"></i>
+      </a>
+      <span class="community-modal-note"><i class="fas fa-check-circle" aria-hidden="true"></i> Free to join · Opens in Telegram</span>
+    </div>
+  </div>
+
   <!-- VIP CODE Modal -->
   <div id="vip-login-modal" class="vip-modal">
     <div class="vip-modal-content">
@@ -300,6 +340,7 @@
       ripple.addEventListener('animationend', () => ripple.remove());
     }
   </script>
+  <script src="js/community-join.js"></script>
   <script src="js/protect.js"></script>
 </body>
 
